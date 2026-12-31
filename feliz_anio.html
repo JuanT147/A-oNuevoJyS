@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Año Nuevo 2027, Mi Amor ✨</title>
+    <!-- Tailwind CSS para diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes románticas y elegantes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Configuración de colores y fuentes personalizadas */
+        :root {
+            --gold-light: #f6e27a;
+            --gold-main: #d4af37;
+            --gold-dark: #aa8220;
+            --bg-night: #0b0e1a;
+            --bg-burgundy: #2c0e1c;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top center, #1a1f3c 0%, var(--bg-night) 50%, var(--bg-burgundy) 100%);
+            background-attachment: fixed;
+            color: #f8f5f0;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Canvas de fondo para chispas y fuegos artificiales */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Efecto de texto dorado */
+        .text-gold {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 15px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Botón dorado con brillo */
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f6e27a 50%, #aa8220 100%);
+            color: #111;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 30px rgba(246, 226, 122, 0.7);
+        }
+
+        /* Tarjetas de fotos estilo Polaroid elegante / marco dorado */
+        .memory-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .memory-card:hover {
+            transform: translateY(-8px) rotate(0deg) !important;
+            border-color: rgba(246, 226, 122, 0.9);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Rotaciones sutiles estilo collage en escritorio */
+        @media (min-width: 768px) {
+            .memory-card:nth-child(odd) { transform: rotate(-1.5deg); }
+            .memory-card:nth-child(even) { transform: rotate(1.5deg); }
+        }
+
+        /* Animación de entrada suave */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animación del ecualizador del reproductor */
+        .eq-bar {
+            width: 3px;
+            background: #f6e27a;
+            border-radius: 3px;
+            animation: bounce 1.2s infinite ease-in-out alternate;
+        }
+        .eq-bar.paused {
+            animation: none;
+            height: 4px !important;
+        }
+        .eq-bar:nth-child(1) { animation-delay: 0.0s; height: 10px; }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; height: 18px; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; height: 12px; }
+
+        @keyframes bounce {
+            0% { height: 4px; }
+            100% { height: 18px; }
+        }
+
+        /* Estilo de la carta */
+        .letter-paper {
+            background: linear-gradient(145deg, rgba(28, 22, 36, 0.85), rgba(44, 14, 28, 0.75));
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(212, 175, 55, 0.08);
+        }
+
+        /* Corazones flotantes de los deseos */
+        .floating-wish {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.4) rotate(25deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100">
+
+    <!-- Canvas de fondo para chispas y fuegos artificiales -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- =================================================================
+         AUDIO DE FONDO (HTML5)
+         INSTRUCCIÓN: Coloca tu archivo de música en la misma carpeta que 
+         este index.html y llámalo "musica.mp3" (o cambia el nombre abajo).
+         ================================================================= -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- =================================================================
+         REPRODUCTOR DE MÚSICA FLOTANTE
+         ================================================================= -->
+    <div id="music-player" class="fixed bottom-4 right-4 z-40 flex items-center gap-3 px-4 py-2.5 rounded-full bg-black/60 backdrop-blur-md border border-amber-400/40 shadow-2xl transition-all duration-500 opacity-0 translate-y-10 pointer-events-none">
+        <button id="play-pause-btn" onclick="toggleMusic()" aria-label="Reproducir o pausar música" class="w-9 h-9 rounded-full btn-gold flex items-center justify-center shrink-0">
+            <!-- Icono Play -->
+            <svg id="icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <!-- Icono Pausa -->
+            <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div class="flex flex-col max-w-[140px] sm:max-w-[180px]">
+            <!-- Cambia el nombre de tu canción aquí -->
+            <span class="text-xs font-medium text-amber-200 truncate">Nuestra Canción ❤️</span>
+            <span id="music-status" class="text-[10px] text-gray-300/80 truncate">Reproduciendo...</span>
+        </div>
+        <div class="flex items-end gap-0.5 h-5 pl-1">
+            <div class="eq-bar paused"></div>
+            <div class="eq-bar paused"></div>
+            <div class="eq-bar paused"></div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         CONTENIDO PRINCIPAL
+         ================================================================= -->
+    <main class="relative z-10 w-full">
+
+        <!-- 1. PORTADA / PANTALLA DE BIENVENIDA -->
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center px-6 text-center relative">
+            <div class="max-w-3xl mx-auto space-y-6">
+                <p class="text-amber-300/90 tracking-[0.3em] uppercase text-xs sm:text-sm font-medium animate-pulse">
+                    31 de Diciembre &bull; Noche de Año Nuevo
+                </p>
+                
+                <h1 class="font-script text-5xl sm:text-7xl md:text-8xl text-gold leading-tight py-2">
+                    Feliz Año Nuevo 2027,<br>Mi Amor
+                </h1>
+                
+                <p class="font-serif-elegant italic text-lg sm:text-2xl text-gray-200/90 max-w-xl mx-auto leading-relaxed">
+                    "De todas las estrellas del cielo y todos los segundos del año, mi lugar favorito siempre será a tu lado."
+                </p>
+
+                <div class="pt-6">
+                    <button onclick="openStory()" class="btn-gold px-8 py-4 rounded-full font-medium text-sm sm:text-base tracking-wide inline-flex items-center gap-2 cursor-pointer">
+                        <span>Abrir nuestra historia</span>
+                        <span class="text-lg">✨</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Indicador sutil de scroll -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-amber-300/60">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 2. CONTADOR DE TIEMPO JUNTOS -->
+        <section id="timer-section" class="py-20 px-4 sm:px-6 reveal">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="font-script text-4xl sm:text-5xl text-gold mb-2">Nuestro Tiempo Juntos</h2>
+                <p class="text-xs sm:text-sm text-gray-300/80 mb-8 tracking-widest uppercase">Cada segundo contigo vale oro</p>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                    <div class="p-5 rounded-2xl bg-white/5 backdrop-blur-md border border-amber-400/25">
+                        <div id="days" class="font-serif-elegant text-4xl sm:text-5xl font-semibold text-amber-200">0</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-300 mt-1">Días</div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white/5 backdrop-blur-md border border-amber-400/25">
+                        <div id="hours" class="font-serif-elegant text-4xl sm:text-5xl font-semibold text-amber-200">0</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-300 mt-1">Horas</div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white/5 backdrop-blur-md border border-amber-400/25">
+                        <div id="minutes" class="font-serif-elegant text-4xl sm:text-5xl font-semibold text-amber-200">0</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-300 mt-1">Minutos</div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white/5 backdrop-blur-md border border-amber-400/25">
+                        <div id="seconds" class="font-serif-elegant text-4xl sm:text-5xl font-semibold text-amber-200">0</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-300 mt-1">Segundos</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GALERÍA DE FOTOS / NUESTROS MOMENTOS -->
+        <section id="gallery" class="py-16 px-4 sm:px-8 reveal">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14">
+                    <h2 class="font-script text-5xl sm:text-6xl text-gold mb-3">Nuestros Momentos</h2>
+                    <p class="font-serif-elegant italic text-lg sm:text-xl text-gray-200/80">
+                        Toca cada fotografía para leer el recuerdo que guardamos en ella
+                    </p>
+                </div>
+
+                <!-- Grid de Tarjetas Polaroid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+                    <article onclick="openModal(this)" 
+                             class="memory-card rounded-2xl p-3.5 cursor-pointer group"
+                             data-title="Un dia en el Zoológico"
+                             data-date="30 de agosto"
+                             data-message="Aquel dia donde hicimos ensalada de frutas,cocinase rico :3 y divertimos viendo los animales. Fue un dia inolvidable.">
+                        <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-black/40 mb-4 relative">
+                            <img src="fotos/foto1.jpg" 
+                                 alt="Un día en el zoológico" 
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.src='fotos/foto1.jpg'">
+                        </div>
+                        <div class="px-1 pb-1 text-center">
+                            <span class="text-[11px] uppercase tracking-widest text-amber-300/80">30 de agosto</span>
+                            <h3 class="font-serif-elegant text-2xl text-white mt-0.5">Un dia en el Zoológico</h3>
+                        </div>
+                    </article>
+
+                    <!-- FOTO 2 -->
+                    <article onclick="openModal(this)" 
+                             class="memory-card rounded-2xl p-3.5 cursor-pointer group"
+                             data-title="La fiesta de cachimbos"
+                             data-date="05 de septiembre"
+                             data-message="Una fiesta en la que pasamos juntos, bailamos y nos divertimos, tu fuiste la madrina mas guapa❤️">
+                        <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-black/40 mb-4 relative">
+                            <img src="fotos/foto2.jpeg" 
+                                 alt="La fiesta de cachimbos" 
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.src='fotos/foto2.jpeg'">
+                        </div>
+                        <div class="px-1 pb-1 text-center">
+                            <span class="text-[11px] uppercase tracking-widest text-amber-300/80">05 de septiembre</span>
+                            <h3 class="font-serif-elegant text-2xl text-white mt-0.5">La fiesta de cachimbos</h3>
+                        </div>
+                    </article>
+
+                    <!-- FOTO 3 -->
+                    <article onclick="openModal(this)" 
+                             class="memory-card rounded-2xl p-3.5 cursor-pointer group"
+                             data-title="Paseando por Intiwarkuna"
+                             data-date="27 de setiembre"
+                             data-message="Cruzar juntos el puente aunque al principio teniamos miedo es una de las escenas que no olvidare bb.">
+                        <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-black/40 mb-4 relative">
+                            <img src="fotos/foto3.jpg" 
+                                 alt="Paseando por Intiwarkuna" 
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.src='fotos/foto3.jpg'">
+                        </div>
+                        <div class="px-1 pb-1 text-center">
+                            <span class="text-[11px] uppercase tracking-widest text-amber-300/80">27 de setiembre</span>
+                            <h3 class="font-serif-elegant text-2xl text-white mt-0.5">Paseando por Intiwarkuna</h3>
+                        </div>
+                    </article>
+
+                    <!-- FOTO 4 -->
+                    <article onclick="openModal(this)" 
+                             class="memory-card rounded-2xl p-3.5 cursor-pointer group"
+                             data-title="Almuerzo en chompiras"
+                             data-date="18 de octubre"
+                             data-message="Comimos nuestro duo porque no habia ronda marina jejejej, pero igual fue un almuerzo delicioso y divertido🥰">
+                        <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-black/40 mb-4 relative">
+                            <img src="fotos/foto4.jpg" 
+                                 alt="Almuerzo en chompiras" 
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.src='fotos/foto4.jpg'">
+                        </div>
+                        <div class="px-1 pb-1 text-center">
+                            <span class="text-[11px] uppercase tracking-widest text-amber-300/80">18 de octubre</span>
+                            <h3 class="font-serif-elegant text-2xl text-white mt-0.5">Almuerzo marino</h3>
+                        </div>
+                    </article>
+
+                    <!-- FOTO 5 -->
+                    <article onclick="openModal(this)" 
+                             class="memory-card rounded-2xl p-3.5 cursor-pointer group"
+                             data-title="Bonito baile"
+                             data-date="20 de Noviembre"
+                             data-message="El dia que te acompañe y vi bailar, fuiste la mejor bb y me encanto verte feliz bailando💖">
+                        <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-black/40 mb-4 relative">
+                            <img src="fotos/foto5.jpg" 
+                                 alt="Bonito baile" 
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.src='fotos/foto5.jpg'">
+                        </div>
+                        <div class="px-1 pb-1 text-center">
+                            <span class="text-[11px] uppercase tracking-widest text-amber-300/80">20 de noviembre</span>
+                            <h3 class="font-serif-elegant text-2xl text-white mt-0.5">Bonito baile</h3>
+                        </div>
+                    </article>
+
+                    <!-- FOTO 6-->
+                    <article onclick="openModal(this)" 
+                             class="memory-card rounded-2xl p-3.5 cursor-pointer group"
+                             data-title="Graduacion y nuevos sueños"
+                             data-date="28 de Diciembre"
+                             data-message="Hoy cerramos un año increíble,ambos egresados, pero sé que lo mejor aún está por venir,los sueños que cumpliremos este 2027.">
+                        <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-black/40 mb-4 relative">
+                            <img src="fotos/foto6.jpg" 
+                                 alt="Por un 2027 juntos" 
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.src='fotos/foto6.jpg'">
+                        </div>
+                        <div class="px-1 pb-1 text-center">
+                            <span class="text-[11px] uppercase tracking-widest text-amber-300/80">28 de Diciembre</span>
+                            <h3 class="font-serif-elegant text-2xl text-white mt-0.5">Graduación y nuevos sueños</h3>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CARTA DE AÑO NUEVO -->
+        <section id="letter" class="py-20 px-4 sm:px-6 reveal">
+            <div class="max-w-3xl mx-auto">
+                <div class="letter-paper rounded-3xl p-8 sm:p-12 md:p-14 relative overflow-hidden">
+                    <!-- Adorno de esquina -->
+                    <div class="absolute top-0 right-0 w-24 h-24 border-t-2 border-r-2 border-amber-400/40 rounded-tr-3xl m-4 pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-24 h-24 border-b-2 border-l-2 border-amber-400/40 rounded-bl-3xl m-4 pointer-events-none"></div>
+
+                    <div class="text-center mb-8">
+                        <span class="text-2xl">💌</span>
+                        <h2 class="font-script text-4xl sm:text-5xl text-gold mt-2">Mi carta para ti</h2>
+                    </div>
+
+                    <!-- EDITA TU CARTA AQUÍ -->
+                    <div class="font-serif-elegant text-lg sm:text-xl leading-relaxed text-gray-100/95 space-y-5 text-justify">
+                        <p>Mi amor,</p>
+                        <p>
+                            Llegamos al final de otro año y no podía dejar que terminara sin decirte cuánto significas para mí. 
+                            Gracias por cada risa compartida, por tu paciencia, por tus abrazos en los momentos difíciles y 
+                            por hacer que hasta los días más simples se sientan extraordinarios.
+                        </p>
+                        <p>
+                            Mirando hacia atrás, mis recuerdos favoritos siempre te incluyen a ti. Y mirando hacia adelante, 
+                            mi mayor deseo para este <strong>2027</strong> es seguir caminando de tu mano, coleccionando 
+                            nuevas historias, cumpliendo metas y celebrando la suerte de tenerte en mi vida.
+                        </p>
+                        <p>
+                            Te amo hoy, mañana y en cada año nuevo que nos toque vivir juntos.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 text-right">
+                        <p class="font-serif-elegant italic text-gray-300">Con todo mi amor,</p>
+                        <!-- pie de pagina -->
+                        <p class="font-script text-4xl text-gold mt-1">Juan ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. BOTÓN FINAL: LANZAR DESEOS DE AÑO NUEVO -->
+        <section class="py-20 px-6 text-center reveal">
+            <div class="max-w-xl mx-auto space-y-6">
+                <h2 class="font-script text-4xl sm:text-5xl text-gold">Un último deseo...</h2>
+                <p class="text-sm sm:text-base text-gray-200/80">
+                    Presiona el botón para llenar la pantalla de buenos deseos y celebrar juntos este nuevo comienzo.
+                </p>
+                <div class="pt-4">
+                    <button onclick="launchWishes()" class="btn-gold px-8 py-4 rounded-full font-medium text-base inline-flex items-center gap-2 cursor-pointer">
+                        <span>Lanzar deseos de Año Nuevo</span>
+                        <span>🎆❤️</span>
+                    </button>
+                </div>
+                <p id="wish-feedback" class="text-amber-200 font-serif-elegant italic text-xl h-8 opacity-0 transition-opacity duration-500">
+                    ¡Feliz 2027, mi vida! Que todos nuestros sueños se cumplan. ✨
+                </p>
+            </div>
+        </section>
+
+        <!-- Pie de página -->
+        <footer class="py-10 text-center text-xs text-gray-400/70 border-t border-white/10">
+            Hecho con amor infinito para ti &bull; Año Nuevo 2027
+        </footer>
+    </main>
+
+    <!-- =================================================================
+         MODAL / LIGHTBOX PARA VER FOTOS EN GRANDE
+         ================================================================= -->
+    <div id="photo-modal" onclick="closeModal(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 transition-opacity duration-300">
+        <div class="relative max-w-lg w-full rounded-3xl bg-[#181224] border border-amber-400/50 p-4 sm:p-6 shadow-2xl transform scale-95 transition-transform duration-300" id="modal-content">
+            <button onclick="closeModal(event, true)" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-amber-400 text-black font-bold flex items-center justify-center shadow-lg hover:bg-amber-300 cursor-pointer">
+                ✕
+            </button>
+            <div class="w-full max-h-[55vh] overflow-hidden rounded-2xl mb-4 bg-black/50 flex items-center justify-center">
+                <img id="modal-img" src="" alt="Recuerdo en grande" class="w-full h-full object-contain max-h-[55vh]">
+            </div>
+            <div class="text-center space-y-2">
+                <span id="modal-date" class="text-xs uppercase tracking-widest text-amber-300/90"></span>
+                <h3 id="modal-title" class="font-script text-3xl sm:text-4xl text-gold"></h3>
+                <p id="modal-message" class="font-serif-elegant text-base sm:text-lg text-gray-200 leading-relaxed pt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         JAVASCRIPT (Interactividad, Fuegos Artificiales, Audio y Contador)
+         ================================================================= -->
+    <script>
+        /* ----------------------------------------------------------------
+           1. CONFIGURACIÓN DE LA FECHA DE ANIVERSARIO
+            (Año-Mes-Día)
+           ---------------------------------------------------------------- */
+        const START_DATE = new Date("2026-03-27T00:00:00").getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = Math.max(0, now - START_DATE);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        /* ----------------------------------------------------------------
+           2. CONTROL DE MÚSICA Y BOTÓN DE INICIO
+           ---------------------------------------------------------------- */
+        const music = document.getElementById("bg-music");
+        const player = document.getElementById("music-player");
+        const iconPlay = document.getElementById("icon-play");
+        const iconPause = document.getElementById("icon-pause");
+        const musicStatus = document.getElementById("music-status");
+        const eqBars = document.querySelectorAll(".eq-bar");
+        let isPlaying = false;
+
+        function setPlayingUI(playing) {
+            isPlaying = playing;
+            if (playing) {
+                iconPlay.classList.add("hidden");
+                iconPause.classList.remove("hidden");
+                musicStatus.innerText = "Reproduciendo...";
+                eqBars.forEach(bar => bar.classList.remove("paused"));
+            } else {
+                iconPlay.classList.remove("hidden");
+                iconPause.classList.add("hidden");
+                musicStatus.innerText = "En pausa";
+                eqBars.forEach(bar => bar.classList.add("paused"));
+            }
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().then(() => setPlayingUI(true)).catch(() => {
+                    musicStatus.innerText = "Agrega musica.mp3";
+                });
+            } else {
+                music.pause();
+                setPlayingUI(false);
+            }
+        }
+
+        function openStory() {
+            // Mostrar reproductor flotante
+            player.classList.remove("opacity-0", "translate-y-10", "pointer-events-none");
+            // Intentar reproducir música (permitido tras clic del usuario)
+            music.play().then(() => setPlayingUI(true)).catch(() => {
+                setPlayingUI(false);
+                musicStatus.innerText = "Sin archivo musica.mp3";
+            });
+            // Scroll suave hacia la siguiente sección
+            document.getElementById("timer-section").scrollIntoView({ behavior: "smooth" });
+            // Lanzar un par de chispas extra
+            createFireworkBurst(window.innerWidth / 2, window.innerHeight * 0.4);
+        }
+
+        /* ----------------------------------------------------------------
+           3. MODAL / LIGHTBOX DE FOTOS
+           ---------------------------------------------------------------- */
+        const modal = document.getElementById("photo-modal");
+        const modalContent = document.getElementById("modal-content");
+
+        function openModal(card) {
+            const imgSrc = card.querySelector("img").src;
+            document.getElementById("modal-img").src = imgSrc;
+            document.getElementById("modal-title").innerText = card.dataset.title;
+            document.getElementById("modal-date").innerText = card.dataset.date;
+            document.getElementById("modal-message").innerText = card.dataset.message;
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            setTimeout(() => {
+                modalContent.classList.remove("scale-95");
+                modalContent.classList.add("scale-100");
+            }, 10);
+        }
+
+        function closeModal(event, force = false) {
+            if (force || event.target === modal) {
+                modalContent.classList.remove("scale-100");
+                modalContent.classList.add("scale-95");
+                setTimeout(() => {
+                    modal.classList.add("hidden");
+                    modal.classList.remove("flex");
+                }, 200);
+            }
+        }
+
+        /* ----------------------------------------------------------------
+           4. ANIMACIONES AL HACER SCROLL
+           ---------------------------------------------------------------- */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+        /* ----------------------------------------------------------------
+           5. CANVAS: CHISPAS Y FUEGOS ARTIFICIALES DORADOS
+           ---------------------------------------------------------------- */
+        const canvas = document.getElementById("fireworks-canvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        const goldColors = ["#f6e27a", "#d4af37", "#fff5c0", "#ff9e9e", "#ffd166"];
+
+        class Particle {
+            constructor(x, y, vx, vy, size, color, alphaDecay) {
+                this.x = x;
+                this.y = y;
+                this.vx = vx;
+                this.vy = vy;
+                this.size = size;
+                this.color = color;
+                this.alpha = 1;
+                this.alphaDecay = alphaDecay;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.025; // gravedad suave
+                this.alpha -= this.alphaDecay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createFireworkBurst(x, y, count = 45) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4 + 1;
+                const vx = Math.cos(angle) * speed;
+                const vy = Math.sin(angle) * speed - 1;
+                const size = Math.random() * 2.5 + 1;
+                const color = goldColors[Math.floor(Math.random() * goldColors.length)];
+                const decay = Math.random() * 0.015 + 0.008;
+                particles.push(new Particle(x, y, vx, vy, size, color, decay));
+            }
+        }
+
+        // Chispas ambientales sutiles
+        function spawnAmbientSpark() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            const p = new Particle(x, y, (Math.random() - 0.5) * 0.3, -Math.random() * 0.6, Math.random() * 1.8 + 0.5, "#f6e27a", 0.006);
+            p.alpha = 0.6;
+            particles.push(p);
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            if (Math.random() < 0.08) spawnAmbientSpark();
+            if (Math.random() < 0.015) {
+                createFireworkBurst(
+                    Math.random() * canvas.width,
+                    Math.random() * (canvas.height * 0.55),
+                    35
+                );
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateFireworks);
+        }
+        window.onload = animateFireworks;
+
+        /* ----------------------------------------------------------------
+           6. BOTÓN FINAL: LANZAR DESEOS Y CORAZONES DORADOS
+           ---------------------------------------------------------------- */
+        function launchWishes() {
+            const feedback = document.getElementById("wish-feedback");
+            feedback.classList.remove("opacity-0");
+
+            // Múltiples fuegos artificiales
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    createFireworkBurst(
+                        Math.random() * canvas.width,
+                        Math.random() * (canvas.height * 0.6),
+                        60
+                    );
+                }, i * 350);
+            }
+
+            // Lluvia de corazones y estrellas flotantes
+            const symbols = ["✨", "💛", "❤️", "🥂", "🎆", "🌟"];
+            for (let i = 0; i < 28; i++) {
+                setTimeout(() => {
+                    const el = document.createElement("div");
+                    el.className = "floating-wish";
+                    el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                    el.style.left = Math.random() * 100 + "vw";
+                    el.style.bottom = "-40px";
+                    el.style.fontSize = (Math.random() * 1.4 + 1.2) + "rem";
+                    el.style.animationDuration = (Math.random() * 2.5 + 3) + "s";
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 5500);
+                }, i * 110);
+            }
+        }
+    </script>
+</body>
+</html>
